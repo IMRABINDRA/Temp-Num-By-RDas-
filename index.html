@@ -1,0 +1,1100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>TEMP NUM By RD</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+            width: 100vw;
+        }
+
+        .container {
+            padding: 20px;
+            max-width: 100%;
+            width: 100%;
+            margin: 0 auto;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding-top: 20px;
+        }
+
+        .header h1 {
+            font-size: 32px;
+            font-weight: 900;
+            color: #fff;
+            letter-spacing: 2px;
+            text-shadow: 0 0 20px rgba(138, 43, 226, 0.6);
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border-radius: 25px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 30px 20px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        .input-group {
+            margin-bottom: 25px;
+        }
+
+        .input-group label {
+            display: block;
+            margin-bottom: 12px;
+            font-size: 15px;
+            font-weight: 700;
+            color: #8b5cf6;
+            letter-spacing: 0.5px;
+        }
+
+        .input-box {
+            width: 100%;
+            padding: 15px;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 15px;
+            color: #fff;
+            font-size: 16px;
+            transition: border-color 0.3s;
+        }
+
+        .input-box:focus {
+            outline: none;
+            border-color: #8b5cf6;
+        }
+
+        .input-box::placeholder {
+            color: rgba(255, 255, 255, 0.4);
+        }
+
+        .button-group {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .platform-btn {
+            flex: 1;
+            padding: 15px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 15px;
+            background: rgba(255, 255, 255, 0.05);
+            color: #fff;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .platform-btn.facebook {
+            background: rgba(24, 119, 242, 0.2);
+        }
+
+        .platform-btn.facebook.active {
+            background: rgba(24, 119, 242, 0.5);
+            border-color: #1877f2;
+            box-shadow: 0 0 20px rgba(24, 119, 242, 0.5);
+        }
+
+        .platform-btn.instagram {
+            background: rgba(225, 48, 108, 0.2);
+        }
+
+        .platform-btn.instagram.active {
+            background: rgba(225, 48, 108, 0.5);
+            border-color: #e1306c;
+            box-shadow: 0 0 20px rgba(225, 48, 108, 0.5);
+        }
+
+        .get-number-btn {
+            width: 100%;
+            padding: 18px;
+            background: linear-gradient(135deg, #8b5cf6, #6d28d9);
+            border: none;
+            border-radius: 15px;
+            color: #fff;
+            font-size: 17px;
+            font-weight: 900;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(139, 92, 246, 0.4);
+            margin-bottom: 25px;
+            letter-spacing: 1px;
+        }
+
+        .get-number-btn:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(139, 92, 246, 0.6);
+        }
+
+        .get-number-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .number-display {
+            display: none;
+            background: rgba(76, 175, 80, 0.15);
+            border: 1px solid rgba(76, 175, 80, 0.4);
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .number-display.show {
+            display: block;
+        }
+
+        .number-text {
+            font-size: 24px;
+            font-weight: 900;
+            color: #4caf50;
+            margin-bottom: 15px;
+            letter-spacing: 2px;
+            word-break: break-all;
+        }
+
+        .copy-btn {
+            padding: 12px 30px;
+            background: linear-gradient(135deg, #11998e, #38ef7d);
+            border: none;
+            border-radius: 12px;
+            color: #fff;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(56, 239, 125, 0.3);
+            font-size: 15px;
+        }
+
+        .copy-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(56, 239, 125, 0.5);
+        }
+
+        .otp-section {
+            display: none;
+        }
+
+        .otp-section.show {
+            display: block;
+        }
+
+        .otp-container {
+            background: rgba(255, 193, 7, 0.15);
+            border: 1px solid rgba(255, 193, 7, 0.4);
+            border-radius: 15px;
+            padding: 20px;
+            text-align: center;
+            position: relative;
+        }
+
+        .otp-badge {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            padding: 5px 12px;
+            border-radius: 15px;
+            font-size: 11px;
+            font-weight: 900;
+        }
+
+        .otp-badge.new {
+            background: rgba(239, 68, 68, 0.3);
+            border: 1px solid #ef4444;
+            color: #ef4444;
+            box-shadow: 0 0 15px rgba(239, 68, 68, 0.6);
+            animation: glowOtp 2s ease-in-out infinite;
+        }
+
+        @keyframes glowOtp {
+            0%, 100% {
+                box-shadow: 0 0 15px rgba(239, 68, 68, 0.6);
+            }
+            50% {
+                box-shadow: 0 0 25px rgba(239, 68, 68, 0.9);
+            }
+        }
+
+        .otp-badge.old {
+            background: rgba(251, 191, 36, 0.3);
+            border: 1px solid #fbbf24;
+            color: #fbbf24;
+        }
+
+        .otp-list {
+            max-height: 300px;
+            overflow-y: auto;
+            margin-bottom: 15px;
+        }
+
+        .otp-item {
+            padding: 12px;
+            margin-bottom: 10px;
+            background: rgba(255, 193, 7, 0.1);
+            border: 1px solid rgba(255, 193, 7, 0.3);
+            border-radius: 12px;
+            position: relative;
+        }
+
+        .otp-item:first-child {
+            background: rgba(255, 193, 7, 0.2);
+            border: 2px solid rgba(255, 193, 7, 0.5);
+        }
+
+        .otp-box {
+            width: 100%;
+            padding: 18px;
+            color: #ffc107;
+            font-size: 18px;
+            font-weight: 900;
+            text-align: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            word-break: break-all;
+            letter-spacing: 1px;
+            margin-bottom: 15px;
+        }
+
+        .copy-otp-btn {
+            padding: 12px 30px;
+            background: linear-gradient(135deg, #f59e0b, #d97706);
+            border: none;
+            border-radius: 12px;
+            color: #fff;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(245, 158, 11, 0.3);
+            font-size: 15px;
+        }
+
+        .copy-otp-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(245, 158, 11, 0.5);
+        }
+
+        .timer-display {
+            display: none;
+            text-align: center;
+            margin-top: 20px;
+            padding: 18px;
+            background: rgba(244, 67, 54, 0.15);
+            border: 1px solid rgba(244, 67, 54, 0.4);
+            border-radius: 15px;
+            color: #f44336;
+            font-weight: 700;
+        }
+
+        .timer-display.show {
+            display: block;
+        }
+
+        .timer-text {
+            font-size: 22px;
+            font-weight: 900;
+            color: #f44336;
+            margin-top: 8px;
+            letter-spacing: 2px;
+            display: block;
+        }
+
+        .status-message {
+            text-align: center;
+            padding: 15px;
+            border-radius: 12px;
+            margin-top: 20px;
+            font-weight: 600;
+            display: none;
+        }
+
+        .status-message.show {
+            display: block;
+        }
+
+        .status-message.success {
+            background: rgba(76, 175, 80, 0.2);
+            color: #4caf50;
+            border: 1px solid rgba(76, 175, 80, 0.5);
+        }
+
+        .status-message.error {
+            background: rgba(244, 67, 54, 0.2);
+            color: #f44336;
+            border: 1px solid rgba(244, 67, 54, 0.5);
+        }
+
+        .comment-section {
+            margin-top: 25px;
+        }
+
+        .comment-box {
+            width: 100%;
+            padding: 15px;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 15px;
+            color: #fff;
+            font-size: 14px;
+            min-height: 80px;
+            resize: vertical;
+            transition: border-color 0.3s;
+            font-family: inherit;
+        }
+
+        .comment-box:focus {
+            outline: none;
+            border-color: #8b5cf6;
+        }
+
+        .comment-box::placeholder {
+            color: rgba(255, 255, 255, 0.4);
+        }
+
+        .send-comment-btn {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(135deg, #10b981, #059669);
+            border: none;
+            border-radius: 12px;
+            color: #fff;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(16, 185, 129, 0.4);
+            margin-top: 10px;
+        }
+
+        .send-comment-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(16, 185, 129, 0.6);
+        }
+
+        .comments-list {
+            margin-top: 20px;
+            max-height: 300px;
+            overflow-y: auto;
+        }
+
+        .comment-item {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            padding: 15px;
+            margin-bottom: 10px;
+        }
+
+        .comment-item.admin {
+            background: rgba(139, 92, 246, 0.1);
+            border-color: rgba(139, 92, 246, 0.3);
+        }
+
+        .comment-author {
+            font-size: 12px;
+            font-weight: 700;
+            color: #8b5cf6;
+            margin-bottom: 5px;
+        }
+
+        .comment-author.admin {
+            color: #ef4444;
+        }
+
+        .comment-text {
+            font-size: 14px;
+            color: #fff;
+            line-height: 1.5;
+        }
+
+        .comment-time {
+            font-size: 11px;
+            color: rgba(255, 255, 255, 0.4);
+            margin-top: 5px;
+        }
+
+        .maintenance-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.98);
+            backdrop-filter: blur(20px);
+            z-index: 9999;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .maintenance-overlay.active {
+            display: flex;
+        }
+
+        .maintenance-content {
+            text-align: center;
+            padding: 60px 40px;
+            position: relative;
+        }
+
+        .lock-animation {
+            font-size: 80px;
+            margin-bottom: 30px;
+            animation: lockShake 3s ease-in-out infinite;
+            filter: drop-shadow(0 0 30px rgba(239, 68, 68, 0.8));
+        }
+
+        @keyframes lockShake {
+            0%, 100% {
+                transform: rotate(0deg) scale(1);
+            }
+            10%, 30% {
+                transform: rotate(-5deg) scale(1.1);
+            }
+            20%, 40% {
+                transform: rotate(5deg) scale(1.1);
+            }
+            50% {
+                transform: rotate(0deg) scale(1);
+            }
+        }
+
+        .maintenance-content h1 {
+            font-size: 56px;
+            font-weight: 900;
+            background: linear-gradient(135deg, #ef4444, #dc2626, #b91c1c);
+            background-size: 200% 200%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 20px;
+            animation: gradientShift 3s ease infinite;
+            text-shadow: 0 0 50px rgba(239, 68, 68, 0.8);
+            filter: drop-shadow(0 0 30px rgba(239, 68, 68, 0.9));
+            letter-spacing: 3px;
+        }
+
+        .ad-container {
+            text-align: center;
+            margin: 20px 0;
+            padding: 15px;
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 15px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            min-height: 70px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        @keyframes gradientShift {
+            0%, 100% {
+                background-position: 0% 50%;
+            }
+            50% {
+                background-position: 100% 50%;
+            }
+        }
+
+        .maintenance-subtitle {
+            font-size: 18px;
+            color: rgba(255, 255, 255, 0.7);
+            font-weight: 600;
+            letter-spacing: 2px;
+            margin-top: 20px;
+        }
+
+        .maintenance-overlay::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(circle at 20% 50%, rgba(239, 68, 68, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 80% 50%, rgba(220, 38, 38, 0.15) 0%, transparent 50%);
+            animation: pulseBackground 4s ease-in-out infinite;
+            pointer-events: none;
+        }
+
+        @keyframes pulseBackground {
+            0%, 100% {
+                opacity: 0.5;
+            }
+            50% {
+                opacity: 1;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 15px;
+            }
+            
+            .glass-card {
+                padding: 25px 15px;
+            }
+            
+            .header h1 {
+                font-size: 28px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>TEMP NUM By RD</h1>
+        </div>
+
+        <div class="glass-card">
+            <!-- Ad Space 1 - TOP -->
+            <div class="ad-container" style="margin-bottom: 25px;">
+                <script type="text/javascript">
+                    atOptions = {
+                        'key' : '8ebcab0506c047d21ac10240035a2cf2',
+                        'format' : 'iframe',
+                        'height' : 50,
+                        'width' : 320,
+                        'params' : {}
+                    };
+                    document.write('<scr' + 'ipt type="text/javascript" src="https://www.highperformanceformat.com/8ebcab0506c047d21ac10240035a2cf2/invoke.js"></scr' + 'ipt>');
+                </script>
+            </div>
+
+            <div class="input-group">
+                <label>ENTER YOUR NAME</label>
+                <input type="text" class="input-box" id="userName" placeholder="Your name here...">
+            </div>
+
+            <div class="button-group">
+                <button class="platform-btn facebook" id="facebookBtn">
+                    FACEBOOK
+                </button>
+                <button class="platform-btn instagram" id="instagramBtn">
+                    INSTAGRAM
+                </button>
+            </div>
+
+            <button class="get-number-btn" id="getNumberBtn">
+                GET NUMBER
+            </button>
+
+            <!-- Ad Space 2 - MIDDLE -->
+            <div class="ad-container" style="margin: 25px 0;">
+                <script type="text/javascript">
+                    atOptions = {
+                        'key' : '8ebcab0506c047d21ac10240035a2cf2',
+                        'format' : 'iframe',
+                        'height' : 50,
+                        'width' : 320,
+                        'params' : {}
+                    };
+                    document.write('<scr' + 'ipt type="text/javascript" src="https://www.highperformanceformat.com/8ebcab0506c047d21ac10240035a2cf2/invoke.js"></scr' + 'ipt>');
+                </script>
+            </div>
+
+            <div class="number-display" id="numberDisplay">
+                <div class="number-text" id="numberText">Waiting...</div>
+                <button class="copy-btn" id="copyBtn">COPY NUMBER</button>
+            </div>
+
+            <div class="timer-display" id="timerDisplay">
+                TIME REMAINING
+                <span class="timer-text" id="timerText">24:00:00</span>
+            </div>
+
+            <!-- Ad Space 3 - After Timer -->
+            <div class="ad-container" style="margin: 25px 0;">
+                <script type="text/javascript">
+                    atOptions = {
+                        'key' : '8ebcab0506c047d21ac10240035a2cf2',
+                        'format' : 'iframe',
+                        'height' : 50,
+                        'width' : 320,
+                        'params' : {}
+                    };
+                    document.write('<scr' + 'ipt type="text/javascript" src="https://www.highperformanceformat.com/8ebcab0506c047d21ac10240035a2cf2/invoke.js"></scr' + 'ipt>');
+                </script>
+            </div>
+
+            <div class="otp-section" id="otpSection">
+                <div class="input-group">
+                    <label>OTP</label>
+                    <div class="otp-container">
+                        <div id="otpList"></div>
+                        <button class="copy-otp-btn" id="copyOtpBtn">COPY LATEST OTP</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="status-message" id="statusMessage"></div>
+
+            <!-- Ad Space 4 - BOTTOM (Before Comments) -->
+            <div class="ad-container" style="margin: 25px 0;">
+                <script type="text/javascript">
+                    atOptions = {
+                        'key' : '8ebcab0506c047d21ac10240035a2cf2',
+                        'format' : 'iframe',
+                        'height' : 50,
+                        'width' : 320,
+                        'params' : {}
+                    };
+                    document.write('<scr' + 'ipt type="text/javascript" src="https://www.highperformanceformat.com/8ebcab0506c047d21ac10240035a2cf2/invoke.js"></scr' + 'ipt>');
+                </script>
+            </div>
+
+            <div class="comment-section">
+                <div class="input-group">
+                    <label>COMMENTS</label>
+                    <textarea class="comment-box" id="commentBox" placeholder="Write your message to admin..."></textarea>
+                    <button class="send-comment-btn" id="sendCommentBtn">SEND MESSAGE</button>
+                </div>
+                <div class="comments-list" id="commentsList"></div>
+            </div>
+
+            <!-- Ad Space 5 - EXTRA (Bottom of Page) -->
+            <div class="ad-container" style="margin-top: 25px;">
+                <script type="text/javascript">
+                    atOptions = {
+                        'key' : '8ebcab0506c047d21ac10240035a2cf2',
+                        'format' : 'iframe',
+                        'height' : 50,
+                        'width' : 320,
+                        'params' : {}
+                    };
+                    document.write('<scr' + 'ipt type="text/javascript" src="https://www.highperformanceformat.com/8ebcab0506c047d21ac10240035a2cf2/invoke.js"></scr' + 'ipt>');
+                </script>
+            </div>
+        </div>
+    </div>
+
+    <div class="maintenance-overlay" id="maintenanceOverlay">
+        <div class="maintenance-content">
+            <div class="lock-animation">🔒</div>
+            <h1>SERVER LOCKED</h1>
+            <div class="maintenance-subtitle">COMING SOON</div>
+        </div>
+    </div>
+
+    <script type="module">
+        import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js';
+        import { getDatabase, ref, push, set, onValue, query, orderByChild, equalTo, serverTimestamp } from 'https://www.gstatic.com/firebasejs/10.7.1/firebase-database.js';
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyAjeC9TJ_4EjvXnoFqx96GfbGFYGlmxavs",
+            authDomain: "temp-num-by-rdas.firebaseapp.com",
+            databaseURL: "https://temp-num-by-rdas-default-rtdb.firebaseio.com",
+            projectId: "temp-num-by-rdas",
+            storageBucket: "temp-num-by-rdas.firebasestorage.app",
+            messagingSenderId: "893231142340",
+            appId: "1:893231142340:web:3cc7f3b1a23e2d8ad90091"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const database = getDatabase(app);
+
+        let selectedPlatform = null;
+        let userId = localStorage.getItem('tempNumUserId');
+        let timerInterval = null;
+        let currentRequestKey = localStorage.getItem('currentRequestKey');
+
+        if (!userId) {
+            userId = 'user_' + Date.now() + '_' + Math.random().toString(36).substr(2, 9);
+            localStorage.setItem('tempNumUserId', userId);
+        }
+
+        const facebookBtn = document.getElementById('facebookBtn');
+        const instagramBtn = document.getElementById('instagramBtn');
+        const getNumberBtn = document.getElementById('getNumberBtn');
+        const userName = document.getElementById('userName');
+        const numberDisplay = document.getElementById('numberDisplay');
+        const numberText = document.getElementById('numberText');
+        const copyBtn = document.getElementById('copyBtn');
+        const otpSection = document.getElementById('otpSection');
+        const otpList = document.getElementById('otpList');
+        const copyOtpBtn = document.getElementById('copyOtpBtn');
+        const statusMessage = document.getElementById('statusMessage');
+        const timerDisplay = document.getElementById('timerDisplay');
+        const timerText = document.getElementById('timerText');
+        const commentBox = document.getElementById('commentBox');
+        const sendCommentBtn = document.getElementById('sendCommentBtn');
+        const commentsList = document.getElementById('commentsList');
+        const maintenanceOverlay = document.getElementById('maintenanceOverlay');
+
+        let otpHistory = [];
+        let latestOtp = null;
+
+        // Check maintenance mode
+        const maintenanceRef = ref(database, 'maintenance');
+        onValue(maintenanceRef, (snapshot) => {
+            if (snapshot.exists() && snapshot.val() === true) {
+                maintenanceOverlay.classList.add('active');
+            } else {
+                maintenanceOverlay.classList.remove('active');
+            }
+        });
+
+        facebookBtn.addEventListener('click', () => {
+            selectedPlatform = 'facebook';
+            facebookBtn.classList.add('active');
+            instagramBtn.classList.remove('active');
+        });
+
+        instagramBtn.addEventListener('click', () => {
+            selectedPlatform = 'instagram';
+            instagramBtn.classList.add('active');
+            facebookBtn.classList.remove('active');
+        });
+
+        checkExistingRequest();
+
+        function checkExistingRequest() {
+            if (currentRequestKey) {
+                const requestRef = ref(database, `requests/${currentRequestKey}`);
+                
+                onValue(requestRef, (snapshot) => {
+                    if (snapshot.exists()) {
+                        const request = snapshot.val();
+                        const now = Date.now();
+                        
+                        if (request.expiresAt && now < request.expiresAt) {
+                            getNumberBtn.disabled = true;
+                            
+                            if (request.number) {
+                                numberDisplay.classList.add('show');
+                                numberText.textContent = request.number;
+                                otpSection.classList.add('show');
+                                getNumberBtn.textContent = 'NUMBER RECEIVED';
+                            } else {
+                                numberDisplay.classList.add('show');
+                                numberText.textContent = 'Waiting for admin...';
+                                getNumberBtn.textContent = 'WAITING';
+                            }
+                            
+                            startTimer(request.expiresAt);
+                            listenForReplies(currentRequestKey);
+                        } else {
+                            cleanupExpiredRequest();
+                        }
+                    } else {
+                        cleanupExpiredRequest();
+                    }
+                }, { onlyOnce: true });
+            }
+        }
+
+        function cleanupExpiredRequest() {
+            localStorage.removeItem('currentRequestKey');
+            currentRequestKey = null;
+            getNumberBtn.disabled = false;
+            getNumberBtn.textContent = 'GET NUMBER';
+            numberDisplay.classList.remove('show');
+            otpSection.classList.remove('show');
+            timerDisplay.classList.remove('show');
+            if (timerInterval) {
+                clearInterval(timerInterval);
+                timerInterval = null;
+            }
+        }
+
+        getNumberBtn.addEventListener('click', async () => {
+            const name = userName.value.trim();
+
+            if (!name) {
+                showStatus('Please enter your name', 'error');
+                return;
+            }
+
+            if (!selectedPlatform) {
+                showStatus('Please select a platform', 'error');
+                return;
+            }
+
+            getNumberBtn.disabled = true;
+            getNumberBtn.textContent = 'REQUESTING...';
+
+            try {
+                const requestsRef = ref(database, 'requests');
+                const newRequestRef = push(requestsRef);
+                
+                const expiresAt = Date.now() + (24 * 60 * 60 * 1000);
+                
+                const requestData = {
+                    userId: userId,
+                    name: name,
+                    platform: selectedPlatform,
+                    timestamp: serverTimestamp(),
+                    expiresAt: expiresAt,
+                    status: 'pending'
+                };
+
+                await set(newRequestRef, requestData);
+                
+                currentRequestKey = newRequestRef.key;
+                localStorage.setItem('currentRequestKey', currentRequestKey);
+                
+                showStatus('Request sent successfully', 'success');
+                numberDisplay.classList.add('show');
+                numberText.textContent = 'Waiting for admin...';
+                otpSection.classList.add('show');
+                getNumberBtn.textContent = 'WAITING';
+                
+                startTimer(expiresAt);
+                listenForReplies(currentRequestKey);
+                
+            } catch (error) {
+                console.error('Error:', error);
+                showStatus('Error sending request', 'error');
+                getNumberBtn.disabled = false;
+                getNumberBtn.textContent = 'GET NUMBER';
+            }
+        });
+
+        // Send comment
+        sendCommentBtn.addEventListener('click', async () => {
+            const comment = commentBox.value.trim();
+
+            if (!comment) {
+                showStatus('Please enter a message', 'error');
+                return;
+            }
+
+            if (!currentRequestKey) {
+                showStatus('Please request a number first', 'error');
+                return;
+            }
+
+            try {
+                const commentsRef = ref(database, `requests/${currentRequestKey}/comments`);
+                const newCommentRef = push(commentsRef);
+                
+                await set(newCommentRef, {
+                    text: comment,
+                    author: userName.value.trim() || 'User',
+                    isAdmin: false,
+                    timestamp: Date.now()
+                });
+
+                commentBox.value = '';
+                showStatus('Message sent', 'success');
+            } catch (error) {
+                console.error('Error:', error);
+                showStatus('Error sending message', 'error');
+            }
+        });
+
+        function listenForReplies(requestKey) {
+            const requestRef = ref(database, `requests/${requestKey}`);
+            
+            onValue(requestRef, (snapshot) => {
+                if (snapshot.exists()) {
+                    const data = snapshot.val();
+                    
+                    if (data.number) {
+                        numberDisplay.classList.add('show');
+                        numberText.textContent = data.number;
+                        getNumberBtn.textContent = 'NUMBER RECEIVED';
+                        showStatus('Number received', 'success');
+                    }
+                    
+                    if (data.otpHistory && Array.isArray(data.otpHistory)) {
+                        otpHistory = data.otpHistory;
+                        latestOtp = otpHistory[0];
+                        renderOtpList();
+                    } else if (data.otp) {
+                        otpHistory = [data.otp];
+                        latestOtp = data.otp;
+                        renderOtpList();
+                    }
+
+                    if (data.comments) {
+                        renderComments(data.comments);
+                    }
+                }
+            });
+        }
+
+        function renderComments(comments) {
+            const commentsArray = Object.keys(comments).map(key => ({
+                id: key,
+                ...comments[key]
+            }));
+
+            commentsArray.sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0));
+
+            commentsList.innerHTML = '';
+            commentsArray.forEach(comment => {
+                const commentItem = document.createElement('div');
+                commentItem.className = `comment-item ${comment.isAdmin ? 'admin' : ''}`;
+                commentItem.innerHTML = `
+                    <div class="comment-author ${comment.isAdmin ? 'admin' : ''}">
+                        ${comment.isAdmin ? 'ADMIN' : comment.author}
+                    </div>
+                    <div class="comment-text">${comment.text}</div>
+                    <div class="comment-time">${formatTime(comment.timestamp)}</div>
+                `;
+                commentsList.appendChild(commentItem);
+            });
+        }
+
+        function formatTime(timestamp) {
+            if (!timestamp) return '';
+            const date = new Date(timestamp);
+            return date.toLocaleString('en-US', {
+                month: 'short',
+                day: 'numeric',
+                hour: '2-digit',
+                minute: '2-digit'
+            });
+        }
+
+        function renderOtpList() {
+            if (otpHistory.length === 0) {
+                otpList.innerHTML = '<div class="otp-box">WAITING FOR OTP</div>';
+                return;
+            }
+
+            otpList.innerHTML = '';
+            otpHistory.forEach((otp, index) => {
+                const otpItem = document.createElement('div');
+                otpItem.className = 'otp-item';
+                
+                const badge = index === 0 ? '<span class="otp-badge new">NEW</span>' : '<span class="otp-badge old">OLD</span>';
+                
+                otpItem.innerHTML = `
+                    ${badge}
+                    <div style="font-size: 18px; font-weight: 900; color: #ffc107; letter-spacing: 1px;">
+                        ${otp}
+                    </div>
+                `;
+                
+                otpList.appendChild(otpItem);
+            });
+        }
+
+        copyBtn.addEventListener('click', async () => {
+            const number = numberText.textContent;
+            
+            if (number === 'Waiting...' || number === 'Waiting for admin...') {
+                showStatus('No number to copy', 'error');
+                return;
+            }
+            
+            try {
+                if (navigator.clipboard && navigator.clipboard.writeText) {
+                    await navigator.clipboard.writeText(number);
+                    copyBtn.textContent = 'COPIED';
+                    showStatus('Number copied', 'success');
+                } else {
+                    const textArea = document.createElement('textarea');
+                    textArea.value = number;
+                    textArea.style.position = 'fixed';
+                    textArea.style.left = '-999999px';
+                    document.body.appendChild(textArea);
+                    textArea.select();
+                    document.execCommand('copy');
+                    document.body.removeChild(textArea);
+                    copyBtn.textContent = 'COPIED';
+                    showStatus('Number copied', 'success');
+                }
+                
+                setTimeout(() => {
+                    copyBtn.textContent = 'COPY NUMBER';
+                }, 2000);
+            } catch (err) {
+                showStatus('Failed to copy', 'error');
+            }
+        });
+
+        copyOtpBtn.addEventListener('click', async () => {
+            if (!latestOtp || latestOtp === 'WAITING FOR OTP') {
+                showStatus('No OTP to copy', 'error');
+                return;
+            }
+            
+            try {
+                if (navigator.clipboard && navigator.clipboard.writeText) {
+                    await navigator.clipboard.writeText(latestOtp);
+                    copyOtpBtn.textContent = 'COPIED';
+                    showStatus('OTP copied', 'success');
+                } else {
+                    const textArea = document.createElement('textarea');
+                    textArea.value = latestOtp;
+                    textArea.style.position = 'fixed';
+                    textArea.style.left = '-999999px';
+                    document.body.appendChild(textArea);
+                    textArea.select();
+                    document.execCommand('copy');
+                    document.body.removeChild(textArea);
+                    copyOtpBtn.textContent = 'COPIED';
+                    showStatus('OTP copied', 'success');
+                }
+                
+                setTimeout(() => {
+                    copyOtpBtn.textContent = 'COPY LATEST OTP';
+                }, 2000);
+            } catch (err) {
+                showStatus('Failed to copy', 'error');
+            }
+        });
+
+        function startTimer(expiresAt) {
+            timerDisplay.classList.add('show');
+            
+            if (timerInterval) clearInterval(timerInterval);
+            
+            function updateTimer() {
+                const now = Date.now();
+                const remaining = expiresAt - now;
+                
+                if (remaining <= 0) {
+                    clearInterval(timerInterval);
+                    timerInterval = null;
+                    timerText.textContent = '00:00:00';
+                    cleanupExpiredRequest();
+                    showStatus('Timer expired! You can request again', 'success');
+                    return;
+                }
+                
+                const hours = Math.floor(remaining / (1000 * 60 * 60));
+                const minutes = Math.floor((remaining % (1000 * 60 * 60)) / (1000 * 60));
+                const seconds = Math.floor((remaining % (1000 * 60)) / 1000);
+                
+                timerText.textContent = `${String(hours).padStart(2, '0')}:${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`;
+            }
+            
+            updateTimer();
+            timerInterval = setInterval(updateTimer, 1000);
+        }
+
+        function showStatus(message, type) {
+            statusMessage.textContent = message;
+            statusMessage.className = `status-message show ${type}`;
+            setTimeout(() => {
+                statusMessage.classList.remove('show');
+            }, 3000);
+        }
+    </script>
+</body>
+</html>
